@@ -1,0 +1,35 @@
+{{- define "mylibchart.deployment.tpl" -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.name | quote }}
+  labels:
+    {{- include "mylibchart.labels" . | nindent 4 }}
+spec:
+  selector:
+    matchLabels:
+      {{- include "mylibchart.selector-labels" . | nindent 6 }}
+  replicas: {{ .Values.deployment.replicas }}
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        {{- include "mylibchart.labels" . | nindent 8 }}
+    spec:
+      containers:
+      - name: {{ .Values.deployment.container.name | quote }}
+        image: {{ .Values.deployment.container.image | quote }}
+        imagePullPolicy: {{ .Values.deployment.container.imagePullPolicy | quote }}
+        ports:
+        - containerPort: {{ .Values.deployment.container.containerPort }}
+        resources:
+          requests:
+            memory: {{ .Values.deployment.container.requestMemory | quote }}
+            cpu: {{ .Values.deployment.container.requestCpu | quote }}
+          limits:
+            memory: {{ .Values.deployment.container.limitMemory | quote }}
+            cpu: {{ .Values.deployment.container.limitCpu | quote }}
+{{- end -}}
+{{- define "mylibchart.deployment" -}}
+{{- include "mylibchart.util.merge" (append . "mylibchart.deployment.tpl") -}}
+{{- end -}}

@@ -1,0 +1,12 @@
+{{- define "mylibchart.service.tpl" -}}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name | printf "%s-%s" .Chart.Name }}
+  labels:
+    {{- include "mylibchart.labels" . | nindent 4 }}
+spec: {}
+{{- end -}}
+{{- define "mylibchart.service" -}}
+{{- include "mylibchart.util.merge" (append . "mylibchart.service.tpl") -}}
+{{- end -}}
